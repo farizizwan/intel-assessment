@@ -1,0 +1,43 @@
+# Core dependencies
+grpcio==1.60.0
+grpcio-tools==1.60.0
+protobuf==4.25.1
+
+# AI/ML frameworks (Updated versions)
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.36.2
+openai-whisper>=20231117
+opencv-python>=4.9.0
+pillow>=10.2.0
+
+# OpenVINO for optimization (Optional - comment out if causing issues)
+# openvino==2023.3.0
+# openvino-dev==2023.3.0
+
+# Video processing
+moviepy>=1.0.3
+ffmpeg-python>=0.2.0
+
+# Document generation
+fpdf2>=2.7.7
+python-pptx>=0.6.23
+reportlab>=4.0.9
+
+# Data handling
+numpy>=1.26.0
+pandas>=2.1.0
+
+# Database
+sqlalchemy>=2.0.25
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+colorlog>=6.8.0
+tqdm>=4.66.1
+
+# Web framework (for REST API alternative)
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6

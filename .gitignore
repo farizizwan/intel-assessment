@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Tauri
+/frontend/src-tauri/target/
+/frontend/src-tauri/WixTools/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# AI Models (too large for git)
+backend/models/
+*.onnx
+*.bin
+*.pt
+*.pth
+
+# Generated files
+*.log
+*.sqlite
+*.db
+
+# Environment
+.env
+.env.local
+
+# Build artifacts
+/frontend/dist/
+/frontend/build/
+
+# OS
+Thumbs.db

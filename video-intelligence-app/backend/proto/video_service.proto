@@ -1,0 +1,118 @@
+syntax = "proto3";
+
+package video_intelligence;
+
+// Main service for video intelligence operations
+service VideoIntelligence {
+  // Upload and process a video
+  rpc UploadVideo(UploadVideoRequest) returns (UploadVideoResponse);
+
+  // Send a chat message and get AI response
+  rpc SendMessage(ChatMessageRequest) returns (ChatMessageResponse);
+
+  // Get chat history for a session
+  rpc GetChatHistory(ChatHistoryRequest) returns (ChatHistoryResponse);
+
+  // Generate artifact (PDF/PPT)
+  rpc GenerateArtifact(ArtifactRequest) returns (ArtifactResponse);
+
+  // Get processing status
+  rpc GetProcessingStatus(StatusRequest) returns (StatusResponse);
+
+  // List all sessions
+  rpc ListSessions(ListSessionsRequest) returns (ListSessionsResponse);
+}
+
+// Messages
+message UploadVideoRequest {
+  string filename = 1;
+  bytes video_data = 2;
+  string session_id = 3;
+}
+
+message UploadVideoResponse {
+  bool success = 1;
+  string message = 2;
+  string video_id = 3;
+  string session_id = 4;
+}
+
+message ChatMessageRequest {
+  string session_id = 1;
+  string message = 2;
+  string user_id = 3;
+}
+
+message ChatMessageResponse {
+  bool success = 1;
+  string response = 2;
+  string agent_used = 3;
+  repeated string clarification_questions = 4;
+  float confidence = 5;
+}
+
+message ChatHistoryRequest {
+  string session_id = 1;
+}
+
+message ChatHistoryResponse {
+  repeated ChatMessage messages = 1;
+  VideoMetadata video_metadata = 2;
+}
+
+message ChatMessage {
+  string id = 1;
+  string sender = 2; // "user" or "agent"
+  string content = 3;
+  int64 timestamp = 4;
+  string agent_type = 5;
+}
+
+message VideoMetadata {
+  string video_id = 1;
+  string filename = 2;
+  float duration = 3;
+  string transcription = 4;
+  repeated string detected_objects = 5;
+  repeated string key_frames = 6;
+}
+
+message ArtifactRequest {
+  string session_id = 1;
+  string artifact_type = 2; // "pdf" or "ppt"
+  string content = 3;
+  map<string, string> options = 4;
+}
+
+message ArtifactResponse {
+  bool success = 1;
+  string message = 2;
+  bytes artifact_data = 3;
+  string filename = 4;
+}
+
+message StatusRequest {
+  string session_id = 1;
+}
+
+message StatusResponse {
+  string status = 1; // "processing", "ready", "error"
+  float progress = 2;
+  string current_task = 3;
+}
+
+message ListSessionsRequest {
+  string user_id = 1;
+}
+
+message ListSessionsResponse {
+  repeated SessionInfo sessions = 1;
+}
+
+message SessionInfo {
+  string session_id = 1;
+  string video_filename = 2;
+  int64 created_at = 3;
+  int64 last_accessed = 4;
+  int32 message_count = 5;
+}

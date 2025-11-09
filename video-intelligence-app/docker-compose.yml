@@ -1,0 +1,44 @@
+services:
+  # gRPC Backend Server
+  grpc-server:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./backend/storage:/app/storage
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - video-intel-network
+
+  # Envoy Proxy for gRPC-Web
+  envoy:
+    image: envoyproxy/envoy:v1.28-latest
+    ports:
+      - "8080:8080"
+      - "9901:9901"
+    volumes:
+      - ./backend/envoy.yaml:/etc/envoy/envoy.yaml:ro
+    command: /usr/local/bin/envoy -c /etc/envoy/envoy.yaml
+    depends_on:
+      - grpc-server
+    networks:
+      - video-intel-network
+
+  # Frontend (optional - for production)
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - envoy
+  #   networks:
+  #     - video-intel-network
+
+networks:
+  video-intel-network:
+    driver: bridge
